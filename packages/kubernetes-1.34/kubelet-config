@@ -45,6 +45,12 @@ evictionHard:
   {{@key}}: "{{this}}"
   {{/each}}
 {{/if}}
+{{#if settings.kubernetes.feature-gates}}
+featureGates:
+  {{#each settings.kubernetes.feature-gates}}
+  {{@key}}: {{this}}
+  {{/each}}
+{{/if}}
 {{#if settings.kubernetes.eviction-soft}}
 evictionSoft:
   {{#each settings.kubernetes.eviction-soft}}
